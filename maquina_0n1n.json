@@ -1,0 +1,30 @@
+{
+  "states": ["q0", "q1", "q2", "q_back", "q_accept", "q_reject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "X", "_"],
+  "start_state": "q0",
+  "accept_states": ["q_accept"],
+  "reject_states": ["q_reject"],
+  "transitions": {
+    "(q0, _)": ["q_accept", "_", "R"],
+
+    "(q0, 0)": ["q1", "X", "R"],
+    "(q0, X)": ["q0", "X", "R"],
+    "(q0, 1)": ["q2", "1", "R"],
+
+    "(q1, 0)": ["q1", "0", "R"],
+    "(q1, X)": ["q1", "X", "R"],
+    "(q1, 1)": ["q_back", "X", "L"],
+    "(q1, _)": ["q_reject", "_", "R"],
+
+    "(q_back, 0)": ["q_back", "0", "L"],
+    "(q_back, 1)": ["q_back", "1", "L"],
+    "(q_back, X)": ["q_back", "X", "L"],
+    "(q_back, _)": ["q0", "_", "R"],
+
+    "(q2, 1)": ["q2", "1", "R"],
+    "(q2, X)": ["q2", "X", "R"],
+    "(q2, 0)": ["q_reject", "0", "R"],
+    "(q2, _)": ["q_accept", "_", "R"]
+  }
+}
